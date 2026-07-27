@@ -1,0 +1,30 @@
+{
+    "name": "jules/wordpress-cms-recipe",
+    "description": "A WordPress CMS recipe that composes plugins via Composer.",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "composer/installers": "^2.0",
+        "wpackagist-plugin/advanced-custom-fields": "*",
+        "wpackagist-plugin/wp-graphql": "*",
+        "wpackagist-plugin/classic-editor": "*"
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://wpackagist.org"
+        }
+    ],
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true
+        },
+        "vendor-dir": "wp-content/vendor"
+    },
+    "extra": {
+        "installer-paths": {
+            "wp-content/plugins/{$name}/": ["type:wordpress-plugin"],
+            "wp-content/themes/{$name}/": ["type:wordpress-theme"]
+        }
+    }
+}
